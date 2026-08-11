@@ -4,7 +4,23 @@
 
 <script type="text/javascript">
 $.metadata.setType("attr", "validate");
+$.validator.addMethod("rupiah", function(value, element) {
+	return this.optional(element) || /^\d{1,3}(\.\d{3})*$/.test(value);
+}, "Gunakan angka dengan pemisah ribuan titik");
+function nilaiRupiah(value) {
+	return value.replace(/\D/g, "");
+}
+function formatRupiah(value) {
+	var angka = nilaiRupiah(value);
+	return angka.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+}
 $(document).ready(function() {
+	$("#hasil_ortu").bind("keyup change paste", function() {
+		var inputHasilOrtu = this;
+		setTimeout(function() {
+			$(inputHasilOrtu).val(formatRupiah($(inputHasilOrtu).val()));
+		}, 0);
+	});
 	$("#biodata").validate({
 			rules: {		
 					nisn: {required: true,number: true,minlength: 10,maxlength: 10},
@@ -35,7 +51,7 @@ $(document).ready(function() {
 					hp_ortu: {required: true,number: true,minlength: 11,maxlength: 12},
 					kerja_ayah: {required: true},	
 					kerja_ibu: {required: true},
-					hasil_ortu: {required: true,number: true},	
+					hasil_ortu: {required: true,rupiah: true},
 					biaya: {required: true}
 					},
 		messages:	{
@@ -67,14 +83,18 @@ $(document).ready(function() {
 					hp_ortu: {required: "No HP Harus Diisi",number: "Hanya Boleh Angka",minlength: "Minimal 11 Digit",maxlength: "Maksimal 12 Digit"},
 					kerja_ayah: {required: "Harus Diisi"},	
 					kerja_ibu: {required: "Harus Diisi"},
-					hasil_ortu: {required: "Harus Diisi",number: "Hanya Boleh Angka"},	
+					hasil_ortu: {required: "Harus Diisi",rupiah: "Gunakan angka dengan pemisah ribuan titik"},
 					biaya: {required: "Harus Diisi"}
 					},
 		errorPlacement: function(error, element) {
 					error.appendTo(element.parent("td"));
 					},
 		submitHandler: function(form) {
+			var $hasilOrtu = $("#hasil_ortu");
+			var hasilOrtuTampilan = $hasilOrtu.val();
+			$hasilOrtu.val(nilaiRupiah(hasilOrtuTampilan));
 			var dataForm = $("#biodata").serialize();
+			$hasilOrtu.val(formatRupiah(hasilOrtuTampilan));
 			var nisn = $("input[name=nisn]").val();
 			var nm_siswa = $("input[name=nm_siswa]").val();
 			var tmp_lahir = $("input[name=tmp_lahir]").val();

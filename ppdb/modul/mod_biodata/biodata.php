@@ -28,6 +28,7 @@ $sql = mysql_query("SELECT
 					WHERE
 						  nisn = '$_SESSION[nisn]'")or die(mysql_error());
 $row=mysql_fetch_array($sql);
+$hasil_ortu = preg_replace('/[^0-9]/', '', $row['hasil_ortu']);
 
 ?>
 <div id="info" align="center"></div>
@@ -298,7 +299,7 @@ $row=mysql_fetch_array($sql);
 	  <tr>
 		<td>Penghasilan Orang Tua</td>
 		<td>:</td>
-		<td colspan="4"><input name="hasil_ortu" type="text" id="hasil_ortu" value="<?= $row['hasil_ortu']?>" size="25" /></td>
+		<td colspan="4"><input name="hasil_ortu" type="text" id="hasil_ortu" value="<?= $hasil_ortu !== '' ? number_format($hasil_ortu, 0, ',', '.') : ''?>" size="25" /></td>
 	  </tr>
 	  <tr>
 		<td>Tanggungan Biaya</td>
