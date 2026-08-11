@@ -28,7 +28,7 @@ $almt_ortu		= $_POST['almt_ortu'];
 $hp_ortu		= $_POST['hp_ortu'];
 $kerja_ayah		= $_POST['kerja_ayah'];
 $kerja_ibu		= $_POST['kerja_ibu'];
-$hasil_ortu		= $_POST['hasil_ortu'];
+$hasil_ortu		= preg_replace('/[^0-9]/', '', $_POST['hasil_ortu']);
 $biaya			= $_POST['biaya'];
 
 $input = mysql_query("UPDATE ppdb_biodata SET 

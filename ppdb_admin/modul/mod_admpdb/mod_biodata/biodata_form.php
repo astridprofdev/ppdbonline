@@ -2,6 +2,7 @@
 $tab = TabView('Edit Biodata','','',''); echo"$tab";
 $sql = mysql_query("SELECT*FROM ppdb_biodata WHERE nisn = '$_GET[id]'")or die(mysql_error());
 $row=mysql_fetch_array($sql);
+$hasil_ortu = preg_replace('/[^0-9]/', '', $row['hasil_ortu']);
 ?>
 <form action="#" method="post" id="biodata">
 	<table width="75%" border="0" align="center">
@@ -273,7 +274,7 @@ $row=mysql_fetch_array($sql);
 	  <tr>
 		<td>Penghasilan Orang Tua</td>
 		<td>:</td>
-		<td colspan="4"><input name="hasil_ortu" type="text" id="hasil_ortu" value="<?= $row['hasil_ortu']?>" size="25" /></td>
+		<td colspan="4"><input name="hasil_ortu" type="text" id="hasil_ortu" value="<?= $hasil_ortu !== '' ? number_format($hasil_ortu, 0, ',', '.') : ''?>" size="25" /></td>
 	  </tr>
 	  <tr>
 		<td>Tanggungan Biaya</td>
