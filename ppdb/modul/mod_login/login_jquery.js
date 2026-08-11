@@ -26,8 +26,8 @@ $(document).ready(function() {
 					url:"modul/mod_login/login_action.php",
 					data:dataForm,
 					success: function(data){
-						if(data=='sukses'){
-							window.location.href = '?module=akun';
+						if($.trim(data)=='sukses'){
+							window.location.href = 'media.php?module=akun';
 						}
 						else{
 							$("#info").html(data);

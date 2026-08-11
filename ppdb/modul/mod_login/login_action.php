@@ -2,7 +2,6 @@
 session_start();
 
 include '../../config/koneksi.php';
-include '../../includes/meta.php';
 
 $no_peserta		= $_POST['no_peserta'];
 $password		= $_POST['password'];
